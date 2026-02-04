@@ -1,0 +1,108 @@
+<!-- Footer Start -->
+<footer class="bg-white p-40" data-sal="slide-down" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6 mb-lg-0 mb-32 ">
+                <a asp-controller="Home" asp-action="Index"><img src="~/assets/img/logo.png" alt="" class="mb-16"></a>
+                <p class="dark-gray mb-16">
+                    Lorem ipsum dolor sit amet consectetur. Aliquet vulputate augue
+                    penatibus in
+                    libero et id aliquam. In ridiculus pretium est velit euismod.
+                </p>
+                <h6 class="lightest-black mb-8">Subscribe to our special offers</h6>
+                <form asp-controller="Home" asp-action="Index" method="post">
+                    <input type="email" class="form-control" placeholder="Email address" name="email">
+                    <button type="submit" class="subscribe">Subscribe</button>
+                </form>
+            </div>
+            <div class="col-xl-2 col-lg-2 col-md-6 col-6 mb-lg-0 mb-32">
+                <h4 class="light-black mb-24">Booking</h4>
+                <div class="our-links">
+                    <ul class="unstyled">
+                        <li class="mb-16">
+                            <a asp-controller="Flight" asp-action="Listing" class="light-black">Book Flights</a>
+                        </li>
+                        <li class="mb-16">
+                            <a asp-controller="Tour" asp-action="Packages" class="light-black">Travel Services</a>
+                        </li>
+                        <li class="mb-16"><a asp-controller="Car" asp-action="Listing" class="light-black">Transportation</a></li>
+                        <li class="mb-16">
+                            <a asp-controller="Tour" asp-action="Packages" class="light-black">
+                                Planning Your
+                                Trip
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-2 col-lg-2 col-md-6 col-6 mb-lg-0 mb-32">
+                <h4 class="light-black mb-24">Useful Links</h4>
+                <div class="our-links">
+                    <ul class="unstyled">
+                        <li class="mb-16">
+                            <a asp-controller="Home" asp-action="Index" class="light-black">Home</a>
+                        </li>
+                        <li class="mb-16">
+                            <a asp-controller="News" asp-action="Listing" class="light-black">Blogs</a>
+                        </li>
+                        <li class="mb-16"><a asp-controller="Pages" asp-action="AboutUs" class="light-black">About </a></li>
+                        <li class="mb-16"><a asp-controller="Pages" asp-action="Contact" class="light-black">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-2 col-lg-2 col-md-6 col-6 mb-md-0 mb-32">
+                <h4 class="light-black mb-24">Manage</h4>
+                <div class="our-links">
+                    <ul class="unstyled">
+                        <li class="mb-16"><a asp-controller="Flight" asp-action="Listing" class="light-black">Check-in</a></li>
+                        <li class="mb-16">
+                            <a asp-controller="Account" asp-action="MyReservations" class="light-black">
+                                Manage Your
+                                Booking
+                            </a>
+                        </li>
+                        <li class="mb-16">
+                            <a asp-controller="Car" asp-action="Listing" class="light-black">Chaurfeur Drive</a>
+                        </li>
+                        <li class="mb-16">
+                            <a asp-controller="Flight" asp-action="Listing" class="light-black">Flight Status</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6">
+                <h4 class="light-black mb-16">Contact Us</h4>
+                <div class="follow-us">
+                    <ul class="unstyled">
+                        <li class="mb-8">
+                            <img src="~/assets/img/location-bk.png" alt="">&nbsp;&nbsp;123
+                            Main Street, Anytown, USA.
+                        </li>
+                        <li class="mb-8 h4 color-primary">
+                            <img src="~/assets/img/telephone.png"
+                                 alt="">&nbsp;&nbsp;+1 234 567 890
+                        </li>
+                        <li class="mb-24">
+                            <a asp-controller="Pages" asp-action="Contact">
+                                <img src="~/assets/img/mail.png"
+                                     alt="">&nbsp;&nbsp;email@example.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="social-link mb-32">
+                    <h6 class="light-black mb-8">Follow Us!</h6>
+                    <ul class="unstyled">
+                        <li><a href="#" class="active"><img src="~/assets/img/instagram.png" alt=""></a></li>
+                        <li><a href="#"><img src="~/assets/img/facebook.png" alt=""></a></li>
+                        <li><a href="#"><img src="~/assets/img/linkedin.png" alt=""></a></li>
+                        <li><a href="#"><img src="~/assets/img/twitter.png" alt=""></a></li>
+                    </ul>
+                </div>
+                <p class="light-black">©@DateTime.Now.Year FlyNow All Rights Reserved.</p>
+
+            </div>
+        </div>
+    </div>
+</footer>
+<!-- Footer Area End  -->

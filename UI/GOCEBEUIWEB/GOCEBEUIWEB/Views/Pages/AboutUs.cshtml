@@ -1,0 +1,193 @@
+@model GOCEBEUIWEB.ViewModels.Pages.AboutUsViewModel
+@using System
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<!-- Title-Banner Start -->
+<div class="title-banner">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="banner-area">
+                <img src="~/assets/img/vacation.png" alt="" class="left-image">
+                <div class="content-box">
+                    <h1 class="fw-700 lightest-black">About Us</h1>
+                </div>
+                <img src="~/assets/img/plane.png" alt="" class="right-image">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Title-Banner End -->
+<!-- Main Content Start -->
+<div class="page-content m-0">
+
+    <!-- Video Section Start -->
+    <section class="blog-video-sec p-40 mb-16" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+        <div class="container-fluid">
+            <div class="video-block bg-white light-shadow p-24 br-20">
+                <h2 class="light-black text-center mb-16">Where Your Journey Begins with <br class="d-md-flex d-none"> Quality and Reliability</h2>
+                <p class="light-black text-center mb-32">Lorem ipsum dolor sit amet consectetur. Nibh vivamus quis risus augue odio eget donec leo phasellus. <br> Auctor est aliquam commodo enim auctor libero. Cras sed sagittis id in ridiculus amet vel euismod. Eu nunc <br> lacus dui natoque. Consequat aenean tristique accumsan dictum augue.</p>
+                <img src="~/assets/img/inner-banner-1.png" alt="" class="main-image br-20 light-shadow">
+                <!-- <a href="#" data-bs-toggle="modal" data-bs-target="#videoModal" class="play-btn"><img src="~/assets/img/play-btn.png" alt="" class="video-btn"></a> -->
+            </div>
+        </div>
+    </section>
+    <!-- Video Section End -->
+    <!-- Our History Start -->
+    <section class="our-history p-40 mb-16" data-sal="slide-down" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-6 mb-xl-0 mb-24">
+                    <div class="left-block bg-white light-shadow p-24 br-20">
+                        <h2 class="light-black mb-8">Our History</h2>
+                        <h5 class="color-primary mb-8">Since 1998</h5>
+                        <p class="light-black mb-32">
+                            Lorem ipsum dolor sit amet consectetur. Nibh vivamus quis risus augue odio eget donec leo phasellus. Auctor est aliquam commodo enim auctor libero. Cras sed sagittis id in ridiculus amet vel euismod. Eu nunc lacus dui natoque. Consequat aenean tristique accumsan dictum augue.
+                        </p>
+                        <div class="row">
+                            <div class="col-lg-6 col-md-6 mb-30">
+                                <div class="benefit-box bg-lightest-gray br-30">
+                                    <img src="~/assets/img/car.png" alt="" class="mb-16">
+                                    <h4 class="light-black">Extensive Selection of Luxury Cars</h4>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 mb-30">
+                                <div class="benefit-box bg-lightest-gray br-30">
+                                    <img src="~/assets/img/hotel.png" alt="" class="mb-16">
+                                    <h4 class="light-black">Well-Maintained & Luxury Hotels</h4>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6 mb-lg-0 mb-30">
+                                <div class="benefit-box bg-lightest-gray br-30">
+                                    <img src="~/assets/img/calender.png" alt="" class="mb-16">
+                                    <h4 class="light-black">Easy and Intuitive Booking Process</h4>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="benefit-box bg-lightest-gray br-30">
+                                    <img src="~/assets/img/logo.png" alt="" class="mb-16">
+                                    <h4 class="light-black">Exceptional Customer Service</h4>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-6">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6 col-sm-6 mb-30">
+                            <img src="~/assets/img/blog-1.png" alt="" class="br-20 light-shadow">
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 mb-30">
+                            <img src="~/assets/img/blog-2.png" alt="" class="br-20 light-shadow">
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6 mb-sm-0 mb-30">
+                            <img src="~/assets/img/blog-3.png" alt="" class="br-20 light-shadow">
+                        </div>
+                        <div class="col-lg-6 col-md-6 col-sm-6">
+                            <img src="~/assets/img/blog-4.png" alt="" class="br-20 light-shadow">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Our History End -->
+    <!-- Achievement Section Start -->
+    <section class="achievement p-40 mb-16" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+        <div class="container-fluid">
+            <div class="bg-white light-shadow br-20 achievements-block">
+                <div class="row align-items-center">
+                    <div class="col-xl-6 col-lg-12 mb-xl-0 mb-24" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+                        <h5 class="color-primary mb-16">Achievement</h5>
+                        <h3 class="h3 bold mb-8">Your Destination Awaits, Book Now</h3>
+                        <p class="dark-gray mb-24 w-90">@(string.IsNullOrEmpty(Model?.SampleTestimonialComment) ? "Lorem ipsum dolor sit amet consectetur. Sed leo sit semper sed facilisis ultrices urna eu." : Model.SampleTestimonialComment)</p>
+@if (!string.IsNullOrEmpty(Model?.SampleTestimonialName)) { <p class="dark-gray mb-2 w-90 small">— @Model.SampleTestimonialName</p> }
+                        <div class="counter-section mb-24">
+                            <div class="row row-gap-4">
+                                <div class="col-sm-6">
+                                    <div class="counter-count bg-lightest-gray">
+                                        <div>
+                                            <span class="count h3 bold color-primary">@(Model?.ApprovedTestimonialsCount ?? 0)</span>
+                                            <span class="h3 bold color-primary">+</span>
+                                            <h5 class="title white">Happy Customers</h5>
+                                        </div>
+                                        <img src="~/assets/img/user.png" alt="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="counter-count bg-lightest-gray">
+                                        <div>
+                                            <span class="count h3 bold color-primary">100</span>
+                                            <span class="h3 bold color-primary">%</span>
+                                            <h5 class="title white">Client Satisfied</h5>
+                                        </div>
+                                        <img src="~/assets/img/user-2.png" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-md-flex gap-32 align-items-center">
+                            <h5 class="lightest-black mb-md-0 mb-16">
+                                Let's Connect Reach Out for More Information
+                            </h5>
+                            <a asp-controller="Pages" asp-action="Contact" class="cus-btn">Contact us</a>
+                        </div>
+                    </div>
+                    <div class="col-xl-6 col-lg-12" data-sal="slide-down" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+                        <img src="~/assets/img/achievement-image.png" alt=""
+                             class="achievement-image light-shadow br-20">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Achievement Section End -->
+    <!-- Benefits Start -->
+    <section class="benefit p-40" data-sal="slide-down" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-4 col-lg-6 col-md-6 mb-xl-0 mb-24">
+                    <div class="benefit-block bg-white">
+                        <div class="image-box">
+                            <img src="~/assets/img/benefit-1.png" alt="">
+                        </div>
+                        <div class="text-box">
+                            <h4 class="lightest-black mb-8">We are Now Available</h4>
+                            <p class="color-medium-gray">Call +1 555 666 888 contact with us</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 mb-lg-0 mb-24">
+                    <div class="benefit-block bg-white">
+                        <div class="image-box">
+                            <img src="~/assets/img/benefit-2.png" alt="">
+                        </div>
+                        <div class="text-box">
+                            <h4 class="lightest-black mb-8">International Flight</h4>
+                            <p class="color-medium-gray">Call +1 555 666 888 contact with us</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4 col-lg-6 col-md-6 ">
+                    <div class="benefit-block bg-white">
+                        <div class="image-box">
+                            <img src="~/assets/img/benefit-3.png" alt="">
+                        </div>
+                        <div class="text-box">
+                            <h4 class="lightest-black mb-8">Check Refund</h4>
+                            <p class="color-medium-gray">Call +1 555 666 888 contact with us</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Benefits End -->
+    <!-- Testimonials Section Start (dinamik yorumlar) -->
+    @await Component.InvokeAsync("Testimonials")
+    <!-- Testimonials Section End -->
+
+</div>
+<!-- Main Content End -->

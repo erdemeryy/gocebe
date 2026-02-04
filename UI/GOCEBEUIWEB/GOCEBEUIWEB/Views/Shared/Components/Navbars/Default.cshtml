@@ -1,0 +1,124 @@
+<!-- Header Area Start -->
+<header>
+    <nav class="main-menu">
+        <div class="container-fluid">
+            <div class="main-menu__block">
+                <div class="main-menu__left">
+
+                    <div class="main-menu__logo">
+                        <a asp-controller="Home"asp-action="Index">
+                            <img src="~/assets/img/logo.png" alt="FlyNow">
+                        </a>
+                    </div>
+
+                    <div class="main-menu__nav">
+                        <ul class="main-menu__list">
+                            <li class="current"><a asp-controller="Home" asp-action="Index" class="active">@Localizer["Home"]</a></li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);">@Localizer["Flight"]</a>
+                                <ul class="sub-menu">
+                                    <li><a asp-controller="Flight" asp-action="Listing">@Localizer["FlightListing"]</a></li>
+                                    <li><a asp-controller="Flight" asp-action="Booking">@Localizer["FlightBooking"]</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);">@Localizer["Car"]</a>
+                                <ul class="sub-menu">
+                                    <li><a asp-controller="Car" asp-action="Listing" >@Localizer["CarListing"]</a></li>
+                                    <li><a asp-controller="Car" asp-action="Booking" >@Localizer["CarBooking"]</a></li>
+                                    <li><a asp-controller="Car" asp-action="Detail">@Localizer["CarDetail"]</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);">@Localizer["Hotel"]</a>
+                                <ul class="sub-menu">
+                                    <li><a asp-controller="Hotel" asp-action="Listing">@Localizer["HotelListing"]</a></li>
+                                    <li><a asp-controller="Hotel" asp-action="Booking">@Localizer["HotelBooking"]</a></li>
+                                    <li><a asp-controller="Hotel" asp-action="Detail">@Localizer["HotelDetail"]</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);">@Localizer["Tour"]</a>
+                                <ul>
+                                    <li><a asp-controller="Tour" asp-action="Packages">@Localizer["TourPackages"]</a></li>
+                                    <li><a asp-controller="Tour" asp-action="Detail">@Localizer["TourDetail"]</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);">@Localizer["Pages"]</a>
+                                <ul class="sub-menu">
+                                    <li><a asp-controller="Pages" asp-action="AboutUs">@Localizer["About"]</a></li>
+                                    <li><a asp-controller="Pages" asp-action="Contact">@Localizer["Contact"]</a></li>
+                                    <li><a asp-controller="Pages" asp-action="PrivacyPolicy">@Localizer["PrivacyPolicy"]</a></li>
+                                    <li><a asp-controller="Account" asp-action="Login">@Localizer["Login"]</a></li>
+                                    <li><a asp-controller="Account" asp-action="SignUp">@Localizer["Signup"]</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a href="javascript:void(0);">@Localizer["News"]</a>
+                                <ul>
+
+                                    <li><a asp-controller="News" asp-action="Listing">@Localizer["NewsListing"]</a></li>
+                                    <li><a asp-controller="News" asp-action="Detail">@Localizer["NewsDetail"]</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="main-menu__right">
+                    <!-- Currency Selector -->
+                    <div class="currency-selector dropdown d-xl-flex d-none">
+                        <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            @(CurrencyHelper.GetCurrencySymbol(ViewBag.SelectedCurrency as string ?? "TRY")) @(ViewBag.SelectedCurrency as string == "TRY" ? "TL" : (ViewBag.SelectedCurrency ?? "TRY"))
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item currency-option" href="#" data-currency="TRY">₺ TL</a></li>
+                            <li><a class="dropdown-item currency-option" href="#" data-currency="USD">$ USD</a></li>
+                            <li><a class="dropdown-item currency-option" href="#" data-currency="EUR">€ EUR</a></li>
+                            <li><a class="dropdown-item currency-option" href="#" data-currency="GBP">£ GBP</a></li>
+                            <li><a class="dropdown-item currency-option" href="#" data-currency="JPY">¥ JPY</a></li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Language Selector -->
+                    <div class="language-selector dropdown d-xl-flex d-none">
+                        <button class="dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-globe"></i> @(ViewBag.SelectedLanguage == "en" ? "EN" : "TR")
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item language-option" href="#" data-lang="tr">🇹🇷 Turkish</a></li>
+                            <li><a class="dropdown-item language-option" href="#" data-lang="en">🇬🇧 English</a></li>
+                        </ul>
+                    </div>
+                    
+                    <a href="#" class="main-menu__search search-toggler d-xl-flex d-none">
+                        <i class="fal fa-search"></i>
+                    </a>
+                    <div class="main-menu-signup__login d-xl-flex d-none">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-controller="Account" asp-action="Profile" class="main-menu__login">@User.Identity.Name</a>
+                            <div class="center_slach d-xl-flex d-none">/</div>
+                            <a asp-controller="Account" asp-action="MyReservations" class="main-menu__login">@Localizer["MyReservations"]</a>
+                            <div class="center_slach d-xl-flex d-none">/</div>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-link p-0 main-menu__login">@Localizer["Logout"]</button>
+                            </form>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="main-menu__login">@Localizer["Login"]</a>
+                            <div class="center_slach d-xl-flex d-none">/</div>
+                            <a asp-controller="Account" asp-action="SignUp" class="main-menu__login">@Localizer["Signup"]</a>
+                        }
+                    </div>
+                    <a href="#" class="main-menu__toggler mobile-nav__toggler">
+                        <i class="fa fa-bars"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<!-- Header Area end -->

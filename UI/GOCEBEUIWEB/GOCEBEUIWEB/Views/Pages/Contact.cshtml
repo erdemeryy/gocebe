@@ -1,0 +1,159 @@
+@model GOCEBEUIWEB.ViewModels.Pages.ContactViewModel
+@using System
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Contact Us";
+}
+
+<!-- Title-Banner Start -->
+<div class="title-banner">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="banner-area">
+                <img src="~/assets/img/vacation.png" alt="" class="left-image">
+                <div class="content-box">
+                    <h1 class="fw-700 lightest-black">Contact <br class="title-break"> Us</h1>
+                </div>
+                <img src="~/assets/img/plane.png" alt="" class="right-image">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Title-Banner End -->
+<!-- Main Content Start -->
+<div class="page-content m-0">
+    <section class="flight-booking p-60" data-sal="slide-up" data-sal-duration="800" data-sal-delay="100" data-sal-easing="ease-in-out">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="booking-form">
+                        <div class="detail-form p-24 bg-white shadow-sm br-12 border mb-32">
+                            <h4 class="black p-0 mb-40">Iletisim Formu</h4>
+                            <p class="dark-gray mb-32">Formu doldurun, en kisa surede size donus yapalim.</p>
+
+                            @if (TempData["ContactSuccess"] != null)
+                            {
+                                <div class="alert alert-success mb-24 d-flex align-items-center">
+                                    <i class="fas fa-check-circle me-2"></i> @TempData["ContactSuccess"]
+                                </div>
+                            }
+                            <form asp-controller="Pages" asp-action="Contact" method="post" class="contact-form" data-pages-contact="true">
+                                @Html.AntiForgeryToken()
+                                @if (!ViewData.ModelState.IsValid)
+                                {
+                                    <div class="alert alert-warning mb-24">
+                                        <strong>Lutfen asagidaki hatalari duzeltin:</strong>
+                                        @Html.ValidationSummary(false, "", new { @class = "text-danger mb-0" })
+                                    </div>
+                                }
+
+                                <div class="card border-0 shadow-sm rounded-3 p-24 mb-24">
+                                    <h6 class="text-uppercase fw-600 color-primary mb-20">
+                                        <i class="fal fa-user me-8"></i>Kisisel Bilgiler
+                                    </h6>
+                                    <div class="row g-3">
+                                        <div class="col-md-6 mb-24">
+                                            <div class="form-group">
+                                                <label asp-for="Name" class="form-label fw-500 color-black">Ad Soyad *</label>
+                                                <div class="form-field-with-icon">
+                                                    <i class="fa fa-user"></i>
+                                                    <input asp-for="Name" class="form-control" placeholder="Adiniz Soyadiniz" />
+                                                </div>
+                                                <span asp-validation-for="Name" class="text-danger small"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-24">
+                                            <div class="form-group">
+                                                <label asp-for="Email" class="form-label fw-500 color-black">E-posta *</label>
+                                                <div class="form-field-with-icon">
+                                                    <i class="fa fa-envelope"></i>
+                                                    <input asp-for="Email" class="form-control" placeholder="ornek@email.com" type="email" />
+                                                </div>
+                                                <span asp-validation-for="Email" class="text-danger small"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 mb-24">
+                                            <div class="form-group">
+                                                <label asp-for="Phone" class="form-label fw-500 color-black">Phone</label>
+                                                <div class="form-field-with-icon">
+                                                    <i class="fa fa-phone"></i>
+                                                    <input asp-for="Phone" class="form-control phone-input" type="tel" placeholder="555 123 4567" maxlength="10" inputmode="tel" />
+                                                </div>
+                                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="card border-0 shadow-sm rounded-3 p-24 mb-24">
+                                    <h6 class="text-uppercase fw-600 color-primary mb-20">
+                                        <i class="fal fa-comment-alt me-8"></i>Mesajiniz
+                                    </h6>
+                                    <div class="row g-3">
+                                        <div class="col-12 mb-24">
+                                            <div class="form-group">
+                                                <label asp-for="Subject" class="form-label fw-500 color-black">Konu *</label>
+                                                <div class="form-field-with-icon">
+                                                    <i class="fa fa-tag"></i>
+                                                    <input asp-for="Subject" class="form-control" placeholder="Konu basligi" />
+                                                </div>
+                                                <span asp-validation-for="Subject" class="text-danger small"></span>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 mb-24">
+                                            <div class="form-group">
+                                                <label asp-for="Message" class="form-label fw-500 color-black">Mesaj *</label>
+                                                <div class="form-field-with-icon">
+                                                    <i class="fa fa-comment-alt"></i>
+                                                    <textarea asp-for="Message" class="form-control" rows="5" placeholder="Mesajinizi yazin..."></textarea>
+                                                </div>
+                                                <span asp-validation-for="Message" class="text-danger small"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end gap-16 mt-32">
+                                    <button type="submit" class="cus-btn btn-primary btn-lg">
+                                        <i class="fal fa-paper-plane me-2"></i> Mesaji Gonder
+                                    </button>
+                                    <div id="contact-msg" class="alert-msg ms-2"></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-32">
+                    <div class="flight-booking-detail light-shadow mb-32 bg-white br-12 border">
+                        <div class="flight-title">
+                            <h4 class="color-black">Iletisim Bilgilerimiz</h4>
+                        </div>
+                        <div class="content-block bg-white p-24">
+                            <div class="mb-24">
+                                <h6 class="color-primary mb-2"><i class="fas fa-map-marker-alt me-2"></i>Adres</h6>
+                                <p class="dark-gray mb-0">123 Travel Street, Istanbul, Turkiye</p>
+                            </div>
+                            <div class="mb-24">
+                                <h6 class="color-primary mb-2"><i class="fas fa-phone me-2"></i>Phone</h6>
+                                <p class="dark-gray mb-0">+90 212 123 45 67</p>
+                            </div>
+                            <div class="mb-24">
+                                <h6 class="color-primary mb-2"><i class="fas fa-envelope me-2"></i>E-posta</h6>
+                                <p class="dark-gray mb-0">info@gocebe.com</p>
+                            </div>
+                            <div class="mb-0">
+                                <h6 class="color-primary mb-2"><i class="fas fa-clock me-2"></i>Calisma Saatleri</h6>
+                                <p class="dark-gray mb-0">Pazartesi - Cuma: 09:00 - 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="br-12 overflow-hidden light-shadow mb-32">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1701097.9613410516!2d151.92069762902617!3d-33.619391886943205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b129838f39a743f%3A0x3017d681632a850!2sSydney%20NSW%2C%20Australia!5e0!3m2!1sen!2s!4v1701407434711!5m2!1sen!2s"
+                                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;height:280px;border:0;"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+<!-- Main Content End -->

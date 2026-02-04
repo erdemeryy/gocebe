@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="@(System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="FlyNow HTML5 Template">
+
+    <title>FlyNow | Traveling And Tours Template</title>
+
+    <link rel="shortcut icon" type="image/x-icon" href="~/assets/img/favicon.png">
+
+    <link rel="stylesheet" href="~/assets/font-awesome/css/font-awesome.css">
+    <link rel="stylesheet" href="~/assets/css/fonts/icomoon/style.css">
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/assets/css/slick.css">
+    <link rel="stylesheet" href="~/assets/css/slick-theme.css">
+    <link rel="stylesheet" href="~/assets/css/datetime.css">
+    <link rel="stylesheet" href="~/assets/css/classic.css">
+    <link rel="stylesheet" href="~/assets/css/classic.date.css">
+    <link rel="stylesheet" href="~/assets/css/jquery.timepicker.min.css">
+    <link rel="stylesheet" href="~/assets/css/ui-autocomplete.css">
+    <link rel="stylesheet" href="~/assets/css/sal.css">
+    <link rel="stylesheet" href="~/assets/css/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/css/ion.rangeSlider.min.css">
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body>
+
+    <!--Preloader Burada Basliyor-->
+    <div id="preloader">
+        <div class="loader">
+            <div class="plane">
+                <img src="~/assets/img/4820.gif" class="plane-img" alt="">
+            </div>
+            <div class="earth-wrapper">
+                <div class="earth"></div>
+            </div>
+        </div>
+    </div>
+    <!--Preloader Burada Bitiyor-->
+
+    <!-- Back To Top Start -->
+    <div id="main-wrapper" class="main-wrapper mr-4">
+
+        @await Component.InvokeAsync("Navbars")
+        <main>
+            @RenderBody()
+        </main>
+        @await Component.InvokeAsync("Footers")
+        <partial name="~/Views/Shared/Partials/_SearchPopupPartial.cshtml" />
+
+
+    </div>
+
+    <a href="#main-wrapper" id="backto-top" class="back-to-top"><i class="fas fa-angle-up"></i></a>
+
+    <partial name="~/Views/Shared/Partials/_MobileMenuPartial.cshtml" />
+
+
+    <script src="~/assets/js/jquery-3.6.3.min.js"></script>
+    <script src="~/assets/js/popper.min.js"></script>
+    <script src="~/assets/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/5.0.7/jquery.inputmask.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+    <script src="~/assets/js/slick.min.js"></script>
+    <script src="~/assets/js/jquery-appear.js"></script>
+    <script src="~/assets/js/jquery-validator.js"></script>
+    <script src="~/assets/js/aksVideoPlayer.js"></script>
+    <script src="~/assets/js/tilt.jquery.js"></script>
+    <script src="~/assets/js/picker.js"></script>
+    <script src="~/assets/js/picker.date.js"></script>
+    <script src="~/assets/js/autoComplete.js"></script>
+    <script src="~/assets/js/jquery.timepicker.min.js"></script>
+    <script src="~/assets/js/sal.js"></script>
+    <script src="~/assets/js/date.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ion-rangeslider/2.3.1/js/ion.rangeSlider.min.js"></script>
+    <script src="~/assets/js/app.js"></script>
+    <script src="~/assets/js/airport-autocomplete.js"></script>
+    <script src="~/assets/js/preferences.js"></script>
+
+
+    <script>
+        let currentPassengerCount = 1;
+
+        // --- YARDIMCI FONKSIYONLAR ---
+
+        function applyDateMask(element) {
+            if (!element || element.length === 0) return;
+            $(element).inputmask("99/99/9999", {
+                placeholder: "dd/mm/yyyy",
+                showMaskOnHover: false,
+                showMaskOnFocus: true
+            });
+        }
+
+        function initPhoneInput(element) {
+            if (!element) return;
+            return window.intlTelInput(element, {
+                initialCountry: "tr",
+                separateDialCode: true,
+                utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/utils.js"
+            });
+        }
+
+        // Sadece Rakam Girisi
+        document.addEventListener('input', function (e) {
+            if (e.target.classList.contains('only-numbers')) {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            }
+        });
+
+        // --- ANA CALISTIRICI ---
+        $(document).ready(function() {
+            // 1. Maskeleri Ilk Yolcu Icin Baslat
+            applyDateMask($(".date-mask"));
+            const firstPhone = document.querySelector(".phone-input");
+            if(firstPhone) initPhoneInput(firstPhone);
+
+            // 2. Arama Motorundan Gelen Sayi Kadar Yolcu Kutusu Ac
+            const initialCount = @(ViewBag.InitialPassengerCount ?? 1);
+            for (let i = 1; i < initialCount; i++) {
+                addNewPassenger();
+            }
+
+            // 3. One Way / Round Trip Kontrolu
+            handleWaySelection();
+            $('.way-select').on('change', function() {
+                handleWaySelection();
+            });
+
+            calculateTotal();
+        });
+
+        // One Way secilince Donus Tarihini Gizle
+        function handleWaySelection() {
+            const selectedWay = $("input[name='way']:checked").val();
+            const returnContainer = $('#returnDateContainer'); // BookingSearch icindeki ID
+
+            if (selectedWay === 'one-way') {
+                returnContainer.fadeOut(200);
+                $('#flightTime').val('');
+            } else {
+                returnContainer.fadeIn(200);
+            }
+        }
+
+        // --- YENI YOLCU EKLEME ---
+        function addNewPassenger() {
+            if (currentPassengerCount >= 9) return;
+            currentPassengerCount++;
+
+            const container = document.getElementById('passenger-container');
+            const firstBlock = document.getElementById('passenger-1');
+            if(!firstBlock) return;
+
+            const newBlock = firstBlock.cloneNode(true);
+
+            // Telefon yapisini sifirla
+            const itiContainer = newBlock.querySelector(".iti");
+            if(itiContainer) {
+                const input = itiContainer.querySelector("input[type='tel']");
+                itiContainer.parentNode.replaceChild(input, itiContainer);
+            }
+
+            const newId = 'passenger-' + currentPassengerCount;
+            newBlock.id = newId;
+
+            // Degerleri temizle
+            newBlock.querySelectorAll('input').forEach(i => i.value = '');
+            newBlock.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+
+            // Silme Butonu
+            const removeBtn = document.createElement('div');
+            removeBtn.innerHTML = `<button type="button" class="btn btn-danger btn-sm"
+                style="position:absolute; right:20px; top:20px; border-radius:50%; width:32px; height:32px; z-index:100;"
+                onclick="removePassenger('${newId}')"><i class="fal fa-trash-alt"></i></button>`;
+            newBlock.querySelector('.detail-form').appendChild(removeBtn);
+
+            container.appendChild(newBlock);
+
+            // Ozellikleri tekrar bagla
+            applyDateMask($(newBlock).find(".date-mask"));
+            initPhoneInput(newBlock.querySelector(".phone-input"));
+
+            reorderPassengerInputs();
+            calculateTotal();
+        }
+
+        function removePassenger(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.remove();
+                currentPassengerCount--;
+                reorderPassengerInputs();
+                calculateTotal();
+            }
+        }
+
+        function reorderPassengerInputs() {
+            const blocks = document.querySelectorAll('.passenger-block');
+            blocks.forEach((block, index) => {
+                const title = block.querySelector('.passenger-title');
+                if (title) title.innerText = `Passenger ${index + 1} Details`;
+
+                // Update extras title
+                const extrasTitle = block.querySelector('.passenger-extras h5');
+                if (extrasTitle) extrasTitle.innerText = `Flight Extras for Passenger ${index + 1}`;
+
+                block.querySelectorAll('input, select').forEach(input => {
+                    if (input.name) {
+                        input.name = input.name.replace(/\[\d+\]/, `[${index}]`);
+                    }
+                    // Update IDs for labels to work correctly
+                    if (input.id) {
+                        input.id = input.id.replace(/_\d+_/, `_${index}_`);
+                    }
+                });
+
+                // Update labels for attributes
+                block.querySelectorAll('label[for]').forEach(label => {
+                    if (label.htmlFor) {
+                        label.htmlFor = label.htmlFor.replace(/_\d+_/, `_${index}_`);
+                    }
+                });
+            });
+            const pCountInput = document.getElementById('passengerCount');
+            if(pCountInput) pCountInput.value = blocks.length;
+        }
+
+        function calculateTotal() {
+            const priceElement = document.getElementById('baseFlightPrice');
+            if (!priceElement) return;
+
+            const basePrice = parseFloat(priceElement.value.replace(',', '.'));
+            const count = document.querySelectorAll('.passenger-block').length;
+
+            // Calculate extras for each passenger separately
+            let totalExtras = 0;
+            document.querySelectorAll('.passenger-block').forEach(block => {
+                const mealSelect = block.querySelector('.passenger-meal-select');
+                const baggageSelect = block.querySelector('.passenger-baggage-select');
+                
+                const mealPrice = parseInt(mealSelect?.value) || 0;
+                const bagPrice = parseInt(baggageSelect?.value) || 0;
+                
+                totalExtras += (mealPrice + bagPrice);
+            });
+
+            const ticketTotal = basePrice * count;
+            const extrasTotal = totalExtras;
+            const tax = (ticketTotal + extrasTotal) * 0.10;
+            const grandTotal = ticketTotal + extrasTotal + tax;
+
+            const selectedCurrency = '@(ViewBag.SelectedCurrency ?? "TRY")';
+            const locale = selectedCurrency === 'TRY' ? 'tr-TR' : (selectedCurrency === 'EUR' ? 'de-DE' : 'en-US');
+            
+            $("#display-passenger-count").text(count);
+            $("#summary-ticket").text(ticketTotal.toLocaleString(locale, { style: 'currency', currency: selectedCurrency }));
+            $("#summary-extra").text(extrasTotal.toLocaleString(locale, { style: 'currency', currency: selectedCurrency }));
+            $("#summary-tax").text(tax.toLocaleString(locale, { style: 'currency', currency: selectedCurrency }));
+            $("#summary-total").text(grandTotal.toLocaleString(locale, { style: 'currency', currency: selectedCurrency }));
+        }
+
+        // Form Gonderilirken Telefonlari Ulke Koduyla Paketle
+        document.getElementById("flight-form")?.addEventListener("submit", function() {
+            document.querySelectorAll(".phone-input").forEach(input => {
+                const itiInstance = window.intlTelInputGlobals.getInstance(input);
+                if(itiInstance) input.value = itiInstance.getNumber();
+            });
+        });
+    </script>
+    
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

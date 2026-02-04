@@ -1,0 +1,37 @@
+## Visual Studio / .NET
+.vs/
+.vscode/
+.idea/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+packages/
+*.nupkg
+*.snupkg
+project.lock.json
+project.fragment.lock.json
+appsettings.Production.json
+appsettings.*.Production.json
+*.secrets.json
+
+## Build
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+## IDE
+*.rsuser
+*.DotSettings.user
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Secrets
+.env
+*.env.local

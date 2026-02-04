@@ -1,0 +1,838 @@
+@model GOCEBEUIWEB.ViewModels.Flights.FlightListingViewModel
+@{
+    ViewData["Title"] = "Flight List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var totalPassengers = ViewBag.TotalPassengers as int? ?? 1;
+}
+
+<!-- Title-Banner Start -->
+<div class="title-banner">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="banner-area v-2">
+                <img src="~/assets/img/vacation.png" alt="" class="left-image">
+                <div class="content-box text-alignment">
+                    <h1 class="fw-700 lightest-black">Flight Listing</h1>
+                </div>
+                <img src="~/assets/img/plane.png" alt="" class="right-image">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Title-Banner End -->
+<!-- Main Content Start -->
+<div class="page-content m-0">
+
+    @if (TempData["BookingError"] != null)
+    {
+        <div class="container-fluid mt-3">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fa fa-exclamation-triangle me-2"></i>@TempData["BookingError"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="container-fluid mt-3">
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fa fa-exclamation-triangle me-2"></i>@TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+
+    <!-- Booking Area Start -->
+    <section class="booking mb-60">
+        <div class="container-fluid">
+            <div class="content">
+
+                <div class="card">
+                    <div class="card-header">
+                        <ul class="nav nav-tabs card-header-tabs " data-bs-tabs="tabs">
+                            <li class="nav-item flight-sec">
+                                <a href="#flight" class="cus-btn primary-light primary active"
+                                   aria-current="true" data-bs-toggle="tab">
+                                    Flight
+                                </a>
+                            </li>
+                            <li class="nav-item flight-sec">
+                                <a href="#manage" class="cus-btn primary-light primary" aria-current="false"
+                                   data-bs-toggle="tab">
+                                    Manage Booking
+                                </a>
+                            </li>
+                            <li class="nav-item flight-sec">
+                                <a href="#status" class="cus-btn primary-light primary" aria-current="false"
+                                   data-bs-toggle="tab">
+                                    Flight Status
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card-body tab-content">
+
+                        <!-- Flight tab Start -->
+                        <div class="tab-pane fade show active" id="flight">
+                            <form asp-action="SearchFlights" asp-controller="Flight" method="get">
+                                <div class="custom-control mb-32 d-flex align-items-center flex-wrap gap-24">
+                                    <div class="radio-button">
+                                        @{
+                                            var isOneWay = Model?.Search?.Way == "one-way";
+                                        }
+                                        <input type="radio" name="way" value="one-way" class="custom-control-input way-select" id="way" @(isOneWay ? "checked" : "")>
+                                        <label class="custom-control-label" for="way">One way</label>
+                                    </div>
+                                    <div class="radio-button">
+                                        @{
+                                            var isRoundTrip = Model?.Search?.Way == "round-trip" || Model?.Search?.Way == null;
+                                        }
+                                        <input type="radio" name="way" value="round-trip" class="custom-control-input way-select" id="trip" @(isRoundTrip ? "checked" : "")>
+                                        <label class="custom-control-label" for="trip">Round-trip</label>
+                                    </div>
+                                    <div class="radio-button">
+                                        @{
+                                            var isDirectFlight = Model?.Search?.DirectFlight == true;
+                                        }
+                                        <input type="checkbox" name="directFlight" id="directFlight" value="true" @(isDirectFlight ? "checked" : "")>
+                                        <label for="directFlight" class="color-black fw-700 ms-2">Direct Flight Only</label>
+                                    </div>
+                                </div>
+
+                                <div class="booking-info mb-32">
+                                    <div class="d-xl-flex align-items-center gap-24 d-lg-block d-flex">
+                                        <div class="custom-sel-input-block">
+                                            <label for="flightFrom" class="h6 color-medium-gray mb-2">From</label>
+                                            <input type="text" name="fromCity" class="sel-input auto-input airport-search" id="flightFrom" placeholder="Istanbul, Ankara, Izmir..." value="@(Model?.Search?.FromCity ?? "")">
+                                            <div class="slector-wrapper"></div>
+                                        </div>
+                                        <div class="arrows">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                                <g clip-path="url(#clip0_518_2277)">
+                                                    <path d="M23.6804 6.07409L18.2259 0.619583C17.7999 0.193537 17.1092 0.193537 16.6831 0.619583C16.2571 1.04563 16.2571 1.73628 16.6831 2.16233L20.2754 5.75464H1.09096C0.488472 5.75464 3.51626e-05 6.24307 3.51626e-05 6.84556C3.51626e-05 7.44804 0.488472 7.93648 1.09096 7.93648H20.2754L16.6832 11.5287C16.2571 11.9548 16.2571 12.6455 16.6832 13.0715C16.8961 13.2845 17.1753 13.391 17.4545 13.391C17.7337 13.391 18.0129 13.2845 18.2258 13.0714L23.6804 7.61688C24.1064 7.19084 24.1064 6.50013 23.6804 6.07409Z" fill="#4D73FC" />
+                                                    <path d="M22.9091 16.6637H3.72462L7.31683 13.0714C7.74288 12.6453 7.74288 11.9547 7.31683 11.5286C6.89088 11.1026 6.20013 11.1026 5.77409 11.5286L0.319535 16.9831C-0.106512 17.4092 -0.106512 18.0998 0.319535 18.5259L5.77404 23.9804C5.98713 24.1935 6.26627 24.3 6.54546 24.3C6.82465 24.3 7.10388 24.1935 7.31679 23.9804C7.74283 23.5544 7.74283 22.8637 7.31679 22.4377L3.72457 18.8455H22.9091C23.5116 18.8455 24 18.357 24 17.7546C24 17.1521 23.5116 16.6637 22.9091 16.6637Z" fill="#4D73FC" />
+                                                </g>
+                                            </svg>
+                                        </div>
+                                        <div class="custom-sel-input-block">
+                                            <label for="flightTo" class="h6 color-medium-gray mb-2">To</label>
+                                            <input type="text" name="toCity" class="sel-input auto-input airport-search" id="flightTo" placeholder="Antalya, Bodrum, Paris..." value="@(Model?.Search?.ToCity ?? "")">
+                                            <div class="slector-wrapper"></div>
+                                        </div>
+                                        <div class="vertical-line d-xl-block d-none"></div>
+                                    </div>
+                                    <div class="d-xl-flex align-items-center gap-24 d-lg-block mt-24">
+                                        <div class="input-date-picker min-230">
+                                            <label for="flightDep" class="h6 color-medium-gray mb-2">Departing</label>
+                                            <input type="text" name="departureDate" class="sel-input date_from" id="flightDep" placeholder="Aug 18, 2023" value="@(Model?.Search?.DepartureDate ?? "")">
+                                        </div>
+                                        <div class="input-date-picker min-230" id="returnDateContainer">
+                                            <label for="flightTime" class="h6 color-medium-gray mb-2">Returning</label>
+                                            <input type="text" name="returnDate" class="sel-input date_to" id="flightTime" placeholder="Aug 20, 2023" value="@(Model?.Search?.ReturnDate ?? "")">
+                                        </div>
+                                        <div class="custom-sel-input-block">
+                                            <div class="h6 color-medium-gray mb-2">Passengers and Class</div>
+                                            <div class="seat-booking color-black"> <span class="total-pasenger">1</span> Passengers / <span class="pasenger-class">Economy</span></div>
+
+                                            <div class="passenger-area pessenger-box bg-white light-shadow br-5 p-24">
+                                                <h4 class="color-black mb-32">Passenger</h4>
+                                                <div class="passenger-box mb-24">
+                                                    <div class="row">
+                                                        <div class="col-md-7 col-sm-6 col-6">
+                                                            <div class="content-box">
+                                                                <h5 class="lightest-black">Adult</h5>
+                                                                <p class="color-medium-gray light"> Above 12 years.</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-5 col-sm-6 col-6">
+                                                            <div class="quantity quantity-wrap">
+                                                                <input class="decrement" type="button" value="-">
+                                                                <input type="text" name="adultCount" value="@(Model?.Search?.AdultCount > 0 ? Model.Search.AdultCount : 1)" maxlength="2" size="1" id="adult" class="number">
+                                                                <input class="increment" type="button" value="+">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="passenger-box mb-24">
+                                                    <div class="row">
+                                                        <div class="col-md-7 col-sm-6 col-6">
+                                                            <div class="content-box">
+                                                                <h5 class="lightest-black">Child</h5>
+                                                                <p class="color-medium-gray light"> 2-11 years on travel date.</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-5 col-sm-6 col-6">
+                                                            <div class="quantity quantity-wrap">
+                                                                <input class="decrement" type="button" value="-">
+                                                                <input type="text" name="childCount" value="@(Model?.Search?.ChildCount ?? 0)" maxlength="2" size="1" id="child" class="number">
+                                                                <input class="increment" type="button" value="+">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="passenger-box mb-32">
+                                                    <div class="row">
+                                                        <div class="col-md-7 col-sm-6 col-6">
+                                                            <div class="content-box">
+                                                                <h5 class="lightest-black">Infant</h5>
+                                                                <p class="color-medium-gray light"> Below 2 years.</p>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-5 col-sm-6 col-6">
+                                                            <div class="quantity quantity-wrap">
+                                                                <input class="decrement" type="button" value="-">
+                                                                <input type="text" name="infantCount" value="@(Model?.Search?.InfantCount ?? 0)" maxlength="2" size="1" id="infant" class="number">
+                                                                <input class="increment" type="button" value="+">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <h4 class="color-black mb-32">Travel Class</h4>
+                                                <div class="radio-tile-group">
+                                                    @{
+                                                        var cabinClass = Model?.Search?.CabinClass ?? "Economy";
+                                                    }
+                                                    <div class="input-container">
+                                                        <input id="economy" class="radio-button" type="radio" name="cabinClass" value="Economy" @(cabinClass == "Economy" ? "checked" : "")>
+                                                        <div class="radio-tile">
+                                                            <label for="economy" class="radio-tile-label">Economy</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="input-container">
+                                                        <input id="business" class="radio-button" type="radio" name="cabinClass" value="Business" @(cabinClass == "Business" ? "checked" : "")>
+                                                        <div class="radio-tile">
+                                                            <label for="business" class="radio-tile-label">Business</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="input-container">
+                                                        <input id="firstClass" class="radio-button" type="radio" name="cabinClass" value="First Class" @(cabinClass == "First Class" ? "checked" : "")>
+                                                        <div class="radio-tile">
+                                                            <label for="firstClass" class="radio-tile-label">First Class</label>
+                                                        </div>
+                                                    </div>
+                                                    <div class="input-container">
+                                                        <input id="pre-eco" class="radio-button" type="radio" name="cabinClass" value="Premium Economy" @(cabinClass == "Premium Economy" ? "checked" : "")>
+                                                        <div class="radio-tile">
+                                                            <label for="pre-eco" class="radio-tile-label">Premium Economy</label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row align-items-center">
+                                    <div class="col-xxl-4 col-xl-5 col-sm-12">
+                                        <div class="d-flex gap-24 align-items-center flex-sm-nowrap flex-wrap">
+                                            <button type="submit" class="cus-btn flex-shrink-0">
+                                                Show Flight
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <!-- Flight tab End -->
+                        <!-- Manage tab Start -->
+                        <div class="tab-pane fade" id="manage">
+                            <div class="booking-bar">
+                                <ul class="nav nav-tabs " data-bs-tabs="tabs">
+                                    <li class="nav-item">
+                                        <a href="#manageBooking" class="nav-link active" aria-current="true"
+                                           data-bs-toggle="tab">
+                                            Manage Booking
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#checkIn" class="nav-link " aria-current="false"
+                                           data-bs-toggle="tab">
+                                            Check in
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-body tab-content">
+                                <div class="tab-pane fade show active" id="manageBooking">
+                                    <form asp-controller="Flight" asp-action="ManageBooking" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <div class="row align-items-center">
+                                            <div class="col-xl-10 col-lg-10 col-md-10">
+                                                <div class="booking-info d-block">
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-6">
+                                                            <div class="custom-sel-input-block v-2">
+                                                                <input type="text" class="sel-input"
+                                                                       name="bookingReference" id="ref-name"
+                                                                       placeholder="Booking Reference" required>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6 col-md-6 col-sm-6">
+                                                            <div class="custom-sel-input-block m-0">
+                                                                <input type="text" class="sel-input" name="lastName"
+                                                                       id="last-name" placeholder="Last Name" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-2 col-lg-2 col-md-2 mt-md-0 mt-32">
+                                                <button type="submit" class="cus-btn">
+                                                    Check
+                                                    Booking
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="tab-pane fade" id="checkIn">
+                                    <form asp-controller="Flight" asp-action="CheckIn" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <div class="row align-items-center">
+                                            <div class="col-xl-10 col-lg-10 col-md-10">
+                                                <div class="booking-info d-block">
+                                                    <div class="row">
+                                                        <div class="col-lg-6 col-md-6 col-sm-6">
+                                                            <div class="custom-sel-input-block v-2 m-0">
+                                                                <input type="text" class="sel-input" name="bookingReference" id="referName" placeholder="Booking Reference" required>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-lg-6 col-md-6 col-sm-6">
+                                                            <div class="custom-sel-input-block m-0">
+                                                                <input type="text" class="sel-input" name="lastName" id="lastName" placeholder="Last Name" required>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-2 col-lg-2 col-md-2 mt-md-0 mt-32">
+                                                <button type="submit" class="cus-btn">Check-in</button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Manage tab End -->
+                        <!-- Flight Status tab Start -->
+                        <div class="tab-pane fade" id="status">
+                            <div class="booking-bar">
+                                <ul class="nav nav-tabs " data-bs-tabs="tabs">
+                                    <li class="nav-item">
+                                        <a href="#byRoute" class="nav-link active" aria-current="true"
+                                           data-bs-toggle="tab">
+                                            By Route
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="#flightNo" class="nav-link " aria-current="false"
+                                           data-bs-toggle="tab">
+                                            By flight Number
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-body tab-content">
+                                <div class="tab-pane fade show active" id="byRoute">
+                                    <form asp-controller="Flight" asp-action="Listing" method="post">
+                                        <div class="row align-items-center">
+                                            <div class="col-xl-10 col-lg-10">
+                                                <div class="booking-info v-2 d-md-flex d-inline-block justify-content-between">
+
+                                                    <div class="custom-sel-input-block m-0">
+                                                        <input type="text" class="sel-input auto-input" id="flightDepart" placeholder="From">
+                                                        <div class="slector-wrapper"></div>
+                                                    </div>
+                                                    <div class="custom-sel-input-block m-0 d-flex flex-row align-items-center">
+                                                        <div class="vertical-line d-md-flex d-none"></div>
+                                                        <input type="text" class="sel-input auto-input" id="flightArrive" placeholder="To">
+                                                        <div class="slector-wrapper"></div>
+                                                    </div>
+
+                                                    <div>
+                                                        <div class="input-date-picker date-time m-0">
+                                                            <input type="text" class="sel-input date_from" id="flightTimeDate" placeholder="Aug 20, 2023">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-2 col-lg-2 d-flex align-items-center mt-lg-0 mt-32">
+                                                <button type="submit" class="cus-btn">
+                                                    Show Flight
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                         width="24" height="24" viewBox="0 0 32 32"
+                                                         fill="none">
+                                                        <g clip-path="url(#clip0_502_1331)">
+                                                            <path d="M31.6933 0.544584C30.6572 -0.491824 27.1402 1.34503 26.1041 2.38143L21.9545 6.53127H3.07887C2.63024 6.53127 2.24462 6.85011 2.16055 7.29104C2.07669 7.73189 2.31798 8.16995 2.73524 8.3348L15.2174 13.2677L7.5633 20.9216H0.323909C0.168651 20.9221 0.0346723 21.0323 0.00576263 21.1852C-0.023357 21.3385 0.060152 21.4901 0.20498 21.5471L6.29687 23.9548C6.33201 24.1078 6.38108 24.2574 6.44394 24.4038L6.17745 24.6709C5.79778 25.0503 5.79778 25.6651 6.17745 26.045C6.55664 26.4247 7.17263 26.4247 7.55182 26.045L7.81194 25.785C7.95935 25.8501 8.11132 25.9014 8.26623 25.9382L10.6144 31.9561C10.6709 32.1013 10.8229 32.1851 10.976 32.1568C11.0419 32.145 11.1002 32.1123 11.1451 32.0673C11.2044 32.0087 11.2399 31.9274 11.2399 31.8382V24.7512L19.0155 16.976L23.9019 29.4993C24.0654 29.9177 24.5037 30.1608 24.9452 30.0781C25.136 30.0421 25.3038 29.9498 25.4333 29.8212C25.6038 29.6499 25.7071 29.4151 25.7077 29.1591V10.284L29.8573 6.13423C30.893 5.09789 32.7293 1.58085 31.6933 0.544584Z"
+                                                                  fill="white" />
+                                                        </g>
+                                                        <defs>
+                                                            <clipPath id="clip0_502_1391">
+                                                                <rect width="32" height="32" fill="black" />
+                                                            </clipPath>
+                                                        </defs>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="tab-pane fade" id="flightNo">
+                                    <form asp-controller="Flight" asp-action="Listing" method="post">
+                                        <div class="row align-items-center">
+                                            <div class="col-xl-10 col-lg-10">
+                                                <div class="booking-info v-2 d-md-flex d-inline-block justify-content-between">
+
+                                                    <div class="custom-sel-input-block m-0">
+                                                        <input type="text" class="sel-input auto-input" id="flightDepat" placeholder="From">
+                                                        <div class="slector-wrapper"></div>
+                                                    </div>
+                                                    <div class="custom-sel-input-block m-0 d-flex flex-row align-items-center">
+                                                        <div class="vertical-line d-md-flex d-none"></div>
+                                                        <input type="text" class="sel-input auto-input" id="flightArive" placeholder="To">
+                                                        <div class="slector-wrapper"></div>
+                                                    </div>
+
+                                                    <div>
+                                                        <div class="input-date-picker date-time m-0">
+                                                            <input type="text" class="sel-input date_from" id="flightTieDate" placeholder="Aug 20, 2023">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-xl-2 col-lg-2 d-flex align-items-center mt-lg-0 mt-32">
+                                                <button type="submit" class="cus-btn">
+                                                    Show Flight
+                                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                                         width="24" height="24" viewBox="0 0 32 32"
+                                                         fill="none">
+                                                        <g clip-path="url(#clip0_502_1331)">
+                                                            <path d="M31.6933 0.544584C30.6572 -0.491824 27.1402 1.34503 26.1041 2.38143L21.9545 6.53127H3.07887C2.63024 6.53127 2.24462 6.85011 2.16055 7.29104C2.07669 7.73189 2.31798 8.16995 2.73524 8.3348L15.2174 13.2677L7.5633 20.9216H0.323909C0.168651 20.9221 0.0346723 21.0323 0.00576263 21.1852C-0.023357 21.3385 0.060152 21.4901 0.20498 21.5471L6.29687 23.9548C6.33201 24.1078 6.38108 24.2574 6.44394 24.4038L6.17745 24.6709C5.79778 25.0503 5.79778 25.6651 6.17745 26.045C6.55664 26.4247 7.17263 26.4247 7.55182 26.045L7.81194 25.785C7.95935 25.8501 8.11132 25.9014 8.26623 25.9382L10.6144 31.9561C10.6709 32.1013 10.8229 32.1851 10.976 32.1568C11.0419 32.145 11.1002 32.1123 11.1451 32.0673C11.2044 32.0087 11.2399 31.9274 11.2399 31.8382V24.7512L19.0155 16.976L23.9019 29.4993C24.0654 29.9177 24.5037 30.1608 24.9452 30.0781C25.136 30.0421 25.3038 29.9498 25.4333 29.8212C25.6038 29.6499 25.7071 29.4151 25.7077 29.1591V10.284L29.8573 6.13423C30.893 5.09789 32.7293 1.58085 31.6933 0.544584Z"
+                                                                  fill="white" />
+                                                        </g>
+                                                        <defs>
+                                                            <clipPath id="clip0_502_1321">
+                                                                <rect width="32" height="32" fill="black" />
+                                                            </clipPath>
+                                                        </defs>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Flight Status tab End -->
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-- Booking Area End -->
+
+
+
+
+
+    <!-- Flight Listing Start -->
+    <section class="flight-listing-page mb-60">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-xl-4 col-lg-4 mb-xl-0 mb-32">
+                    <div class="sidebar bg-white br-10 light-shadow">
+                        <div class="sidebar-title">
+                            <h4 class="lightest-black">Filtrele</h4>
+                        </div>
+
+                        <form asp-controller="Flight" asp-action="Listing" method="get" id="flightFilterForm">
+                            <!-- Preserve search parameters -->
+                            <input type="hidden" name="fromCity" value="@Model?.Search?.FromCity" />
+                            <input type="hidden" name="toCity" value="@Model?.Search?.ToCity" />
+                            <input type="hidden" name="departureDate" value="@Model?.Search?.DepartureDate" />
+                            <input type="hidden" name="returnDate" value="@Model?.Search?.ReturnDate" />
+                            <input type="hidden" name="adultCount" value="@Model?.Search?.AdultCount" />
+                            <input type="hidden" name="childCount" value="@Model?.Search?.ChildCount" />
+                            <input type="hidden" name="infantCount" value="@Model?.Search?.InfantCount" />
+                            <input type="hidden" name="directFlight" value="@Model?.Search?.DirectFlight" />
+                            <input type="hidden" name="way" value="@Model?.Search?.Way" />
+
+                            <!-- Stops Filter -->
+                            <div class="filter-block p-24 box-1">
+                                <div class="title mb-32" data-count="1">
+                                    <h4 class="color-black">Stops</h4>
+                                    <i class="fal fa-chevron-up color-primary"></i>
+                                </div>
+                                <div class="content-block mb-32">
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="stops" value="0" id="nonStop" onchange="this.form.submit()">
+                                        <label for="nonStop" class="dark-gray">Non-stop</label>
+                                    </div>
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="stops" value="1" id="oneStop" onchange="this.form.submit()">
+                                        <label for="oneStop" class="dark-gray">1 stop</label>
+                                    </div>
+                                    <div class="filter-checkbox">
+                                        <input type="checkbox" name="stops" value="2" id="twoStops" onchange="this.form.submit()">
+                                        <label for="twoStops" class="dark-gray">2+ stops</label>
+                                    </div>
+                                </div>
+                                <hr class="bg-sec-gray mb-8">
+                            </div>
+
+                            <!-- Departure Time Filter -->
+                            <div class="filter-block p-24 box-1">
+                                <div class="title mb-32" data-count="2">
+                                    <h4 class="color-black">Departure Time</h4>
+                                    <i class="fal fa-chevron-up color-primary"></i>
+                                </div>
+                                <div class="content-block mb-32">
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="departureTime" value="morning" id="depMorning" onchange="this.form.submit()">
+                                        <label for="depMorning" class="dark-gray">Morning (00:00 - 11:59)</label>
+                                    </div>
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="departureTime" value="afternoon" id="depAfternoon" onchange="this.form.submit()">
+                                        <label for="depAfternoon" class="dark-gray">Afternoon (12:00 - 17:59)</label>
+                                    </div>
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="departureTime" value="evening" id="depEvening" onchange="this.form.submit()">
+                                        <label for="depEvening" class="dark-gray">Evening (18:00 - 23:59)</label>
+                                    </div>
+                                </div>
+                                <hr class="bg-sec-gray mb-8">
+                            </div>
+
+                            <!-- Arrival Time Filter -->
+                            <div class="filter-block p-24 box-1">
+                                <div class="title mb-32" data-count="3">
+                                    <h4 class="color-black">Arrival Time</h4>
+                                    <i class="fal fa-chevron-up color-primary"></i>
+                                </div>
+                                <div class="content-block mb-32">
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="arrivalTime" value="morning" id="arrMorning" onchange="this.form.submit()">
+                                        <label for="arrMorning" class="dark-gray">Morning (00:00 - 11:59)</label>
+                                    </div>
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="arrivalTime" value="afternoon" id="arrAfternoon" onchange="this.form.submit()">
+                                        <label for="arrAfternoon" class="dark-gray">Afternoon (12:00 - 17:59)</label>
+                                    </div>
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="arrivalTime" value="evening" id="arrEvening" onchange="this.form.submit()">
+                                        <label for="arrEvening" class="dark-gray">Evening (18:00 - 23:59)</label>
+                                    </div>
+                                </div>
+                                <hr class="bg-sec-gray mb-8">
+                            </div>
+
+                            <!-- Duration Filter -->
+                            <div class="filter-block p-24 box-1">
+                                <div class="title mb-32" data-count="4">
+                                    <h4 class="color-black">Duration</h4>
+                                    <i class="fal fa-chevron-up color-primary"></i>
+                                </div>
+                                <div class="content-block mb-32">
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="duration" value="0-5" id="dur0to5" onchange="this.form.submit()">
+                                        <label for="dur0to5" class="dark-gray">0-5 hours</label>
+                                    </div>
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="duration" value="5-10" id="dur5to10" onchange="this.form.submit()">
+                                        <label for="dur5to10" class="dark-gray">5-10 hours</label>
+                                    </div>
+                                    <div class="filter-checkbox mb-16">
+                                        <input type="checkbox" name="duration" value="10-15" id="dur10to15" onchange="this.form.submit()">
+                                        <label for="dur10to15" class="dark-gray">10-15 hours</label>
+                                    </div>
+                                    <div class="filter-checkbox">
+                                        <input type="checkbox" name="duration" value="15+" id="dur15plus" onchange="this.form.submit()">
+                                        <label for="dur15plus" class="dark-gray">15+ hours</label>
+                                    </div>
+                                </div>
+                                <hr class="bg-sec-gray mb-8">
+                            </div>
+
+                            <!-- Airlines Filter (Dynamic from results) -->
+                            @if (Model?.Flights != null && Model.Flights.Any())
+                            {
+                                var airlines = Model.Flights.Select(f => f.AirlineName).Distinct().OrderBy(a => a).ToList();
+                                if (airlines.Any())
+                                {
+                                    <div class="filter-block p-24 box-1">
+                                        <div class="title mb-32" data-count="5">
+                                            <h4 class="color-black">Airlines</h4>
+                                            <i class="fal fa-chevron-up color-primary"></i>
+                                        </div>
+                                        <div class="content-block mb-32">
+                                            @foreach (var airline in airlines.Take(10))
+                                            {
+                                                var airlineId = "airline_" + airline.Replace(" ", "_").Replace("-", "_");
+                                                <div class="filter-checkbox mb-16">
+                                                    <input type="checkbox" name="airlines" value="@airline" id="@airlineId" onchange="this.form.submit()">
+                                                    <label for="@airlineId" class="dark-gray">@airline</label>
+                                                </div>
+                                            }
+                                        </div>
+                                        <hr class="bg-sec-gray mb-8">
+                                    </div>
+                                }
+                            }
+
+                            <!-- Cabin Class Filter -->
+                            <div class="filter-block p-24 box-1">
+                                <div class="title mb-32" data-count="6">
+                                    <h4 class="color-black">Cabin Class</h4>
+                                    <i class="fal fa-chevron-up color-primary"></i>
+                                </div>
+                                <div class="content-block mb-32">
+                                    <div class="radio-tile-group sidebar">
+                                        <div class="input-container">
+                                            <input id="economyClas" class="radio-button" type="radio" name="cabinClass" value="Economy" @(Model?.Search?.CabinClass == "Economy" ? "checked" : "") onchange="this.form.submit()">
+                                            <div class="radio-tile sidebar-radio">
+                                                <label for="economyClas" class="radio-tile-label sidebar-label">Economy</label>
+                                            </div>
+                                        </div>
+                                        <div class="input-container">
+                                            <input id="businessCl" class="radio-button" type="radio" name="cabinClass" value="Business" @(Model?.Search?.CabinClass == "Business" ? "checked" : "") onchange="this.form.submit()">
+                                            <div class="radio-tile sidebar-radio">
+                                                <label for="businessCl" class="radio-tile-label sidebar-label">Business</label>
+                                            </div>
+                                        </div>
+                                        <div class="input-container">
+                                            <input id="firstClas" class="radio-button" type="radio" name="cabinClass" value="First Class" @(Model?.Search?.CabinClass == "First Class" ? "checked" : "") onchange="this.form.submit()">
+                                            <div class="radio-tile sidebar-radio">
+                                                <label for="firstClas" class="radio-tile-label sidebar-label">First Class</label>
+                                            </div>
+                                        </div>
+                                        <div class="input-container">
+                                            <input id="preEco" class="radio-button" type="radio" name="cabinClass" value="Premium Economy" @(Model?.Search?.CabinClass == "Premium Economy" ? "checked" : "") onchange="this.form.submit()">
+                                            <div class="radio-tile sidebar-radio">
+                                                <label for="preEco" class="radio-tile-label sidebar-label">Premium Economy</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr class="bg-sec-gray mb-8">
+                            </div>
+                        </form>
+
+
+                    </div>
+                </div>
+                <div class="col-xl-8 col-lg-8">
+                    @if (!string.IsNullOrEmpty(Model?.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">@Model.ErrorMessage</div>
+                    }
+                    @if (!string.IsNullOrEmpty(Model?.InfoMessage) && (Model.Flights == null || !Model.Flights.Any()))
+                    {
+                        <div class="alert alert-info">@Model.InfoMessage</div>
+                    }
+                    @if (Model?.Flights != null && Model.Flights.Count > 0)
+                    {
+                        @if (Model.IsRoundTrip && Model.Flights.Count > 0)
+                        {
+                            <h4 class="color-black mb-24">Departure flights</h4>
+                        }
+                        var idx = 0;
+                        foreach (var item in Model.Flights)
+                        {
+                            var duration = item.ScheduledArrival > item.ScheduledDeparture
+                                ? $"{(int)(item.ScheduledArrival - item.ScheduledDeparture).TotalHours}s {(int)(item.ScheduledArrival - item.ScheduledDeparture).Minutes}dk"
+                                : "-";
+                            var collapseId = "details_" + idx;
+                            <div class="flight-block bg-white light-shadow p-24 br-10 mb-16">
+                                <div class="flight-area d-flex justify-content-between align-items-center">
+                                    <div class="airline-name">
+                                        <img src="~/assets/img/logo.png" alt="" style="width:45px;">
+                                        <div>
+                                            <h5 class="lightest-black mb-8">@item.AirlineName</h5>
+                                            <h6 class="dark-gray">@(item.FlightType ?? "Direct")</h6>
+                                        </div>
+                                    </div>
+                                    <div class="flight-detail text-center">
+                                        <div class="flight-departure">
+                                            <h5 class="color-black">@item.ScheduledDeparture.ToString("HH:mm")</h5>
+                                            <h6 class="dark-gray">@(item.DepartureCity ?? item.DepartureAirportIATA)</h6>
+                                        </div>
+                                        <div class="from-to px-4">
+                                            <h6 class="badge bg-primary-light primary mb-1">@duration</h6>
+                                            <div class="flight-icon-path">
+                                                <img src="~/assets/img/plane.png" alt="" style="width:20px;">
+                                            </div>
+                                            <h6 class="color-black" style="font-size:12px;">@(item.FlightType == "Direct" ? "Non-stop" : item.FlightType)</h6>
+                                        </div>
+                                        <div class="flight-arrival">
+                                            <h5 class="color-black">@item.ScheduledArrival.ToString("HH:mm")</h5>
+                                            <h6 class="dark-gray">@(item.ArrivalCity ?? item.ArrivalAirportIATA)</h6>
+                                        </div>
+                                    </div>
+                                        <div class="flight-button text-end">
+                                            <div class="amount mb-16">
+                                                <h4 class="color-black fw-700">@CurrencyHelper.FormatPriceInSelectedCurrency(item.BasePriceAmount > 0 ? item.BasePriceAmount : 1250, item.Currency ?? "TRY", ViewBag.SelectedCurrency as string ?? "TRY")</h4>
+                                                <h6 class="dark-gray">@Localizer["PerPerson"]</h6>
+                                            </div>
+                                            @if (Model?.ReturnFlights != null && Model.ReturnFlights.Count > 0)
+                                            {
+                                                <a href="#" class="cus-btn btn-sec select-outbound" data-outbound-index="@idx" data-passenger-count="@totalPassengers">@Localizer["Select"]</a>
+                                            }
+                                            else
+                                            {
+                                                <a asp-controller="Flight" asp-action="Booking" asp-route-index="@idx" asp-route-passengerCount="@totalPassengers" class="cus-btn btn-sec">@Localizer["Select"]</a>
+                                            }
+                                        </div>
+                                    </div>
+                                <hr class="bg-light-gray mt-24 mb-24">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="dark-gray">@item.ScheduledDeparture.ToString("dd MMMM yyyy, dddd")</h6>
+                                    <a data-bs-toggle="collapse" href="#@collapseId" class="color-primary h6 fw-600">Flight Details <i class="fal fa-chevron-down ms-2"></i></a>
+                                </div>
+                                <div id="@collapseId" class="collapse mt-24 p-24 bg-light-gray br-10">
+                                    <h6 class="mb-16">Flight information:</h6>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p class="mb-8"><strong>Ucus No:</strong> @item.FlightNumber</p>
+                                            <p class="mb-0"><strong>Bolge:</strong> @item.FlightRegion</p>
+                                        </div>
+                                        <div class="col-md-6 text-md-end">
+                                            <p class="mb-0"><strong>Koltuk:</strong> @item.AvailableSeats / @item.TotalSeats</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            idx++;
+                        }
+                        @if (!string.IsNullOrEmpty(Model.InfoMessage))
+                        {
+                            <div class="alert alert-info mt-3">@Model.InfoMessage</div>
+                        }
+                        @if (Model?.ReturnFlights != null && Model.ReturnFlights.Count > 0)
+                        {
+                            <h4 class="color-black mb-24 mt-48" id="return-flights-section">Return flights</h4>
+                            <p class="text-muted mb-24">First select a departure flight from above, then select a return flight from below.</p>
+                            var returnIdx = 0;
+                            foreach (var item in Model.ReturnFlights)
+                            {
+                                var duration = item.ScheduledArrival > item.ScheduledDeparture
+                                    ? $"{(int)(item.ScheduledArrival - item.ScheduledDeparture).TotalHours}s {(int)(item.ScheduledArrival - item.ScheduledDeparture).Minutes}dk"
+                                    : "-";
+                                var collapseId = "return_details_" + returnIdx;
+                                var baseUrl = Url.Action("Booking", "Flight");
+                                <div class="flight-block bg-white light-shadow p-24 br-10 mb-16">
+                                    <div class="flight-area d-flex justify-content-between align-items-center">
+                                        <div class="airline-name">
+                                            <img src="~/assets/img/logo.png" alt="" style="width:45px;">
+                                            <div>
+                                                <h5 class="lightest-black mb-8">@item.AirlineName</h5>
+                                                <h6 class="dark-gray">@(item.FlightType ?? "Direct")</h6>
+                                            </div>
+                                        </div>
+                                        <div class="flight-detail text-center">
+                                            <div class="flight-departure">
+                                                <h5 class="color-black">@item.ScheduledDeparture.ToString("HH:mm")</h5>
+                                                <h6 class="dark-gray">@(item.DepartureCity ?? item.DepartureAirportIATA)</h6>
+                                            </div>
+                                            <div class="from-to px-4">
+                                                <h6 class="badge bg-primary-light primary mb-1">@duration</h6>
+                                                <div class="flight-icon-path">
+                                                    <img src="~/assets/img/plane.png" alt="" style="width:20px;">
+                                                </div>
+                                                <h6 class="color-black" style="font-size:12px;">@(item.FlightType == "Direct" ? "Non-stop" : item.FlightType)</h6>
+                                            </div>
+                                            <div class="flight-arrival">
+                                                <h5 class="color-black">@item.ScheduledArrival.ToString("HH:mm")</h5>
+                                                <h6 class="dark-gray">@(item.ArrivalCity ?? item.ArrivalAirportIATA)</h6>
+                                            </div>
+                                        </div>
+                                        <div class="flight-button text-end">
+                                            <div class="amount mb-16">
+                                                <h4 class="color-black fw-700">@CurrencyHelper.FormatPriceInSelectedCurrency(item.BasePriceAmount > 0 ? item.BasePriceAmount : 1250, item.Currency ?? "TRY", ViewBag.SelectedCurrency as string ?? "TRY")</h4>
+                                                <h6 class="dark-gray">@Localizer["PerPerson"]</h6>
+                                            </div>
+                                            <a href="#" class="cus-btn btn-sec select-return" data-return-index="@returnIdx" data-passenger-count="@totalPassengers" data-booking-url="@baseUrl">@Localizer["Select"]</a>
+                                        </div>
+                                    </div>
+                                    <hr class="bg-light-gray mt-24 mb-24">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h6 class="dark-gray">@item.ScheduledDeparture.ToString("dd MMMM yyyy, dddd")</h6>
+                                        <a data-bs-toggle="collapse" href="#@collapseId" class="color-primary h6 fw-600">Flight Details <i class="fal fa-chevron-down ms-2"></i></a>
+                                    </div>
+                                    <div id="@collapseId" class="collapse mt-24 p-24 bg-light-gray br-10">
+                                        <h6 class="mb-16">Flight information:</h6>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <p class="mb-8"><strong>Ucus No:</strong> @item.FlightNumber</p>
+                                                <p class="mb-0"><strong>Bolge:</strong> @item.FlightRegion</p>
+                                            </div>
+                                            <div class="col-md-6 text-md-end">
+                                                <p class="mb-0"><strong>Koltuk:</strong> @item.AvailableSeats / @item.TotalSeats</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                returnIdx++;
+                            }
+                        }
+                    }
+                    else if (string.IsNullOrEmpty(Model?.ErrorMessage) && string.IsNullOrEmpty(Model?.InfoMessage))
+                    {
+                        <div class="alert alert-warning">No flights found matching your search criteria.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Flight Listing End -->
+</div>
+<!-- Main Content End -->
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // Handle one-way vs round-trip selection
+            function toggleReturnDate() {
+                var selectedWay = $('input[name="way"]:checked').val();
+                var returnDateContainer = $('#returnDateContainer');
+                
+                if (selectedWay === 'one-way') {
+                    returnDateContainer.hide();
+                    $('#flightTime').val(''); // Clear return date value
+                } else {
+                    returnDateContainer.show();
+                }
+            }
+            
+            // Initial check
+            toggleReturnDate();
+            
+            // Listen for changes
+            $('input[name="way"]').on('change', toggleReturnDate);
+
+            // Gidis-donus: once gidis sec, sonra donus sec
+            $(document).on('click', '.select-outbound', function(e) {
+                e.preventDefault();
+                var idx = $(this).data('outbound-index');
+                var passengerCount = $(this).data('passenger-count');
+                window.selectedOutboundIndex = idx;
+                window.selectedPassengerCount = passengerCount || 1;
+                $('.select-outbound').removeClass('border-2 border-primary');
+                $(this).addClass('border-2 border-primary');
+                $('html, body').animate({ scrollTop: $('#return-flights-section').offset().top - 20 }, 400);
+            });
+
+            $(document).on('click', '.select-return', function(e) {
+                e.preventDefault();
+                if (window.selectedOutboundIndex === undefined || window.selectedOutboundIndex === null) {
+                    alert('Please select a departure flight first.');
+                    return;
+                }
+                var returnIdx = $(this).data('return-index');
+                var passengerCount = $(this).data('passenger-count') || window.selectedPassengerCount || 1;
+                var baseUrl = $(this).data('booking-url');
+                var url = baseUrl + '?index=' + window.selectedOutboundIndex + '&returnIndex=' + returnIdx + '&passengerCount=' + passengerCount;
+                window.location.href = url;
+            });
+        });
+    </script>
+}
