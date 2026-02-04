@@ -1,0 +1,384 @@
+### Gocebe API Test Dosyası
+### VS Code REST Client extension ile kullanın
+### Her isteğin üzerindeki "Send Request" butonuna tıklayarak test edebilirsiniz
+
+@baseUrl = https://localhost:7283
+@token = 
+
+### ============================================
+### 1. HEALTH CHECK (Token gerekmez)
+### ============================================
+
+GET {{baseUrl}}/health
+Accept: application/json
+
+### ============================================
+### 2. AUTHENTICATION
+### ============================================
+
+### 2.1 Kullanıcı Kaydı (Signup)
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "Email": "testuser@gocebe.com",
+  "UserName": "testuser",
+  "Password": "Test123!"
+}
+
+### 2.2 Giriş (Login) - Token almak için
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "UserNameOrEmail": "testuser@gocebe.com",
+  "Password": "Test123!"
+}
+
+### 2.3 Token Yenileme (Refresh Token)
+POST {{baseUrl}}/api/auth/refresh
+Content-Type: application/json
+
+{
+  "RefreshToken": "refresh-token-buraya"
+}
+
+### ============================================
+### 3. AIRPORTS (Havalimanları)
+### ============================================
+
+### 3.1 Tüm Havalimanlarını Getir
+GET {{baseUrl}}/api/airports
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 3.2 Havalimanlarını Sayfalı Getir
+GET {{baseUrl}}/api/airports?PageNumber=1&PageSize=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 3.3 ID'ye Göre Havalimanı Getir
+GET {{baseUrl}}/api/airports/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 3.4 IATA Koduna Göre Havalimanı Getir
+GET {{baseUrl}}/api/airports/iata/IST
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 3.5 Yeni Havalimanı Ekle
+POST {{baseUrl}}/api/airports
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "IATACode": "IST",
+  "Name": "Istanbul Airport",
+  "City": "Istanbul",
+  "Country": "Turkey"
+}
+
+### ============================================
+### 4. FLIGHTS (Uçuşlar)
+### ============================================
+
+### 4.1 Tüm Uçuşları Getir
+GET {{baseUrl}}/api/flights
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 4.2 Uçuşları Sayfalı Getir
+GET {{baseUrl}}/api/flights?PageNumber=1&PageSize=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 4.3 ID'ye Göre Uçuş Getir
+GET {{baseUrl}}/api/flights/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 4.4 Yeni Uçuş Ekle
+POST {{baseUrl}}/api/flights
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "FlightNumber": "TK123",
+  "AirlineName": "Turkish Airlines",
+  "DepartureAirportId": "00000000-0000-0000-0000-000000000001",
+  "ArrivalAirportId": "00000000-0000-0000-0000-000000000002",
+  "ScheduledDeparture": "2026-01-25T10:00:00Z",
+  "ScheduledArrival": "2026-01-25T12:00:00Z",
+  "BasePriceAmount": 500.00,
+  "Currency": "TRY",
+  "TotalSeats": 180,
+  "FlightType": "Direct",
+  "FlightRegion": "Domestic"
+}
+
+### ============================================
+### 5. PASSENGERS (Yolcular)
+### ============================================
+
+### 5.1 Tüm Yolcuları Getir
+GET {{baseUrl}}/api/passengers
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 5.2 Yeni Yolcu Ekle
+POST {{baseUrl}}/api/passengers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "FirstName": "Ahmet",
+  "LastName": "Yılmaz",
+  "Email": "ahmet@example.com",
+  "PhoneNumber": "+905551234567",
+  "DateOfBirth": "1990-01-01",
+  "Nationality": "TR",
+  "PassportNumber": "A12345678"
+}
+
+### ============================================
+### 6. RESERVATIONS (Rezervasyonlar)
+### ============================================
+
+### 6.1 Tüm Rezervasyonları Getir
+GET {{baseUrl}}/api/reservations
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.2 Rezervasyonları Sayfalı Getir
+GET {{baseUrl}}/api/reservations?PageNumber=1&PageSize=10
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.3 ID'ye Göre Rezervasyon Getir
+GET {{baseUrl}}/api/reservations/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.4 PNR'ye Göre Rezervasyon Getir
+GET {{baseUrl}}/api/reservations/pnr/ABC123XYZ
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 6.5 Basit Rezervasyon Oluştur (Bilet ve Ödeme olmadan)
+POST {{baseUrl}}/api/reservations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "AppUserId": "user-id-buraya",
+  "PNR": "",
+  "TotalPrice": 500.00,
+  "Currency": "TRY"
+}
+
+### 6.6 Rezervasyon Oluştur (Bilet ve Ödeme ile)
+POST {{baseUrl}}/api/reservations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "AppUserId": "user-id-buraya",
+  "PNR": "",
+  "TotalPrice": 550.00,
+  "Currency": "TRY",
+  "Tickets": [
+    {
+      "FlightId": "flight-id-buraya",
+      "ReservationId": "00000000-0000-0000-0000-000000000000",
+      "PassengerId": "passenger-id-buraya",
+      "Email": "test@example.com",
+      "ContactPhoneNumber": "+905551234567",
+      "SeatClass": "Economy",
+      "BaggageOption": "Light",
+      "TicketPrice": 500.00,
+      "BaggageFee": 50.00,
+      "SeatNumber": "12A"
+    }
+  ],
+  "Payment": {
+    "ReservationId": "00000000-0000-0000-0000-000000000000",
+    "TransactionAmount": 550.00,
+    "Currency": "TRY",
+    "PaymentMethod": "Card",
+    "TransactionId": "TXN123456",
+    "TransactionType": "Payment"
+  }
+}
+
+### 6.7 Rezervasyon İptal Et
+POST {{baseUrl}}/api/reservations/00000000-0000-0000-0000-000000000001/cancel
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### ============================================
+### 7. TICKETS (Biletler)
+### ============================================
+
+### 7.1 Tüm Biletleri Getir
+GET {{baseUrl}}/api/tickets
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7.2 ID'ye Göre Bilet Getir
+GET {{baseUrl}}/api/tickets/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7.3 Rezervasyon ID'sine Göre Biletleri Getir
+GET {{baseUrl}}/api/tickets/reservation/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7.4 Uçuş ID'sine Göre Biletleri Getir
+GET {{baseUrl}}/api/tickets/flight/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7.5 Yeni Bilet Ekle
+POST {{baseUrl}}/api/tickets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "FlightId": "flight-id-buraya",
+  "ReservationId": "reservation-id-buraya",
+  "PassengerId": "passenger-id-buraya",
+  "Email": "test@example.com",
+  "ContactPhoneNumber": "+905551234567",
+  "SeatClass": "Economy",
+  "BaggageOption": "Light",
+  "TicketPrice": 500.00,
+  "BaggageFee": 50.00,
+  "SeatNumber": "12A"
+}
+
+### 7.6 Bilet İptal Et
+POST {{baseUrl}}/api/tickets/00000000-0000-0000-0000-000000000001/cancel
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 7.7 Bilete Koltuk Ata
+POST {{baseUrl}}/api/tickets/00000000-0000-0000-0000-000000000001/assign-seat
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "SeatNumber": "15B"
+}
+
+### ============================================
+### 8. PAYMENTS (Ödemeler)
+### ============================================
+
+### 8.1 Tüm Ödemeleri Getir
+GET {{baseUrl}}/api/payments
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 8.2 ID'ye Göre Ödeme Getir
+GET {{baseUrl}}/api/payments/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 8.3 Rezervasyon ID'sine Göre Ödemeleri Getir
+GET {{baseUrl}}/api/payments/reservation/00000000-0000-0000-0000-000000000001
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 8.4 Yeni Ödeme Ekle
+POST {{baseUrl}}/api/payments
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ReservationId": "reservation-id-buraya",
+  "TransactionAmount": 550.00,
+  "Currency": "TRY",
+  "PaymentMethod": "Card",
+  "TransactionId": "TXN123456",
+  "TransactionType": "Payment"
+}
+
+### 8.5 Ödeme İşlemi Yap
+POST {{baseUrl}}/api/payments/process
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "ReservationId": "reservation-id-buraya",
+  "Amount": 550.00,
+  "PaymentMethod": "Card",
+  "TransactionId": "TXN123456"
+}
+
+### ============================================
+### 9. ACCOUNT (Hesap İşlemleri)
+### ============================================
+
+### 9.1 Profil Bilgilerini Getir
+GET {{baseUrl}}/api/account/profile
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 9.2 Profil Güncelle
+PUT {{baseUrl}}/api/account/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "FirstName": "Ahmet",
+  "LastName": "Yılmaz",
+  "PhoneNumber": "+905551234567"
+}
+
+### 9.3 Şifre Değiştir
+POST {{baseUrl}}/api/account/change-password
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "CurrentPassword": "Test123!",
+  "NewPassword": "NewTest123!",
+  "ConfirmPassword": "NewTest123!"
+}
+
+### ============================================
+### 10. ADMIN ENDPOINTS (Admin Kullanıcılar için)
+### ============================================
+
+### 10.1 Dashboard İstatistikleri
+GET {{baseUrl}}/api/admin/statistics/dashboard
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 10.2 Rezervasyon İstatistikleri
+GET {{baseUrl}}/api/admin/statistics/reservations
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### 10.3 Uçuş Senkronizasyonu Başlat
+POST {{baseUrl}}/api/admin/flights/sync
+Authorization: Bearer {{token}}
+Accept: application/json
+
+### ============================================
+### 11. EXTERNAL API TEST (Dış API Test - Token gerekmez)
+### ============================================
+
+### 11.1 Dış API'den Uçuş Verilerini Test Et (İlk 10 uçuş)
+GET {{baseUrl}}/api/flights/test-external?limit=10
+Accept: application/json
+
+### 11.2 Dış API'den Uçuş Verilerini Test Et (İlk 5 uçuş)
+GET {{baseUrl}}/api/flights/test-external?limit=5
+Accept: application/json
+
+### 11.3 Dış API'den Tarih Aralığı ile Uçuş Verilerini Test Et
+GET {{baseUrl}}/api/flights/test-external/date-range?startDate=2026-01-23&endDate=2026-01-25
+Accept: application/json
